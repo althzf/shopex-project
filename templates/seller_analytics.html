@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container my-5">
+
+<h2 class="fw-bold mb-4">📊 Overall Analytics</h2>
+
+<a href="/seller-dashboard" class="btn btn-outline-dark mb-4">
+  ← Back to Dashboard
+</a>
+
+<img src="data:image/png;base64,{{ graph }}" class="img-fluid shadow mb-5">
+
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Visits</th>
+      <th>Reviews</th>
+      <th>Avg Rating</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.title }}</td>
+      <td>{{ p.visits }}</td>
+      <td>{{ p.reviews }}</td>
+      <td>{{ p.avg_rating if p.avg_rating else "No ratings" }}</td>
+      <td>
+        <a href="/product-analytics/{{ p.id }}"
+           class="btn btn-sm btn-primary">
+           View
+        </a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+</div>
+
+{% endblock %}

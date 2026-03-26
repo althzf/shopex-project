@@ -1,0 +1,54 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container mt-4" style="max-width:600px">
+
+  <h3 class="mb-4 text-center">Edit Product</h3>
+
+  <form method="POST" enctype="multipart/form-data">
+
+  <!-- CURRENT IMAGE -->
+  <div class="text-center mb-3">
+    <img src="/static/uploads/{{ p[3] }}"
+         class="img-fluid rounded shadow"
+         style="max-width:250px;">
+  </div>
+
+  <!-- TITLE -->
+  <input name="title"
+         value="{{ p[2] }}"
+         class="form-control mb-2"
+         required>
+
+  <!-- PRICE -->
+  <input name="price"
+         value="{{ p[4] }}"
+         class="form-control mb-2"
+         required>
+
+  <!-- OFFER PRICE -->
+  <input name="offer_price"
+         value="{{ p[5] }}"
+         class="form-control mb-2">
+
+  <!-- DESCRIPTION -->
+  <textarea name="description"
+            class="form-control mb-3"
+            rows="4">{{ p[6] }}</textarea>
+
+  <!-- CHANGE IMAGE -->
+  <label class="form-label fw-bold">Change Image (optional)</label>
+  <input type="file"
+         name="image"
+         class="form-control mb-3"
+         accept="image/*">
+
+  <button class="btn btn-warning w-100">
+    Save Changes
+  </button>
+
+</form>
+
+</div>
+
+{% endblock %}

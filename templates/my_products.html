@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h3 class="mb-3">My Product Pages</h3>
+
+<a class="btn btn-primary mb-3" href="/create-product">
+  ➕ Create new page
+</a>
+
+<div class="list-group">
+
+  {% for p in products %}
+  
+  <div class="list-group-item d-flex justify-content-between align-items-center shadow-sm mb-2">
+
+    <div>
+      <strong>{{ p[2] }}</strong><br>
+      <small class="text-muted">₹{{ p[4] }}</small>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap align-items-center">
+
+  <a href="/product/{{ p[0] }}"
+     class="btn btn-outline-primary btn-sm">
+     View
+  </a>
+
+  <a href="/edit-product/{{ p[0] }}"
+     class="btn btn-outline-warning btn-sm">
+     Edit
+  </a>
+
+  <a href="/product-analytics/{{ p[0] }}"
+     class="btn btn-success btn-sm">
+     Analytics
+  </a>
+
+  <form method="POST"
+        action="/delete-product/{{ p[0] }}"
+        onsubmit="return confirm('Delete this product?');"
+        class="m-0">
+
+      <button type="submit"
+              class="btn btn-danger btn-sm">
+          Delete
+      </button>
+  </form>
+
+</div>
+
+  </div>
+
+  {% endfor %}
+
+</div>
+
+{% endblock %}

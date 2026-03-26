@@ -1,0 +1,223 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+.product-wrapper {
+    padding: 60px 0;
+}
+
+.product-card {
+    border-radius: 18px;
+}
+
+.price-main {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.old-price {
+    font-size: 1.2rem;
+    text-decoration: line-through;
+    color: #888;
+}
+
+.discount-badge {
+    background: #ff3b3b;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.buy-btn {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.buy-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.feature-list li {
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.review-box {
+    border-radius: 15px;
+}
+</style>
+
+<div class="container product-wrapper">
+
+  <div class="row align-items-center">
+
+    <!-- PRODUCT IMAGE -->
+    <div class="col-md-6 text-center">
+      <img src="{{ url_for('static', filename='uploads/' ~ p[3]) }}"
+           class="img-fluid shadow-lg product-card"
+           style="max-width: 450px;">
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="col-md-6">
+
+      <h1 class="fw-bold mb-3">{{ p[2] }}</h1>
+
+      {% set mrp = p[4]|float %}
+      {% set offer = p[5]|float if p[5] else None %}
+
+      <!-- PRICE SECTION -->
+      <div class="mb-4 d-flex align-items-center gap-3 flex-wrap">
+
+        {% if offer and offer < mrp %}
+          <div class="price-main text-success">₹{{ offer }}</div>
+          <div class="old-price">₹{{ mrp }}</div>
+          <div class="discount-badge">
+            {{ ((mrp - offer) / mrp * 100) | round(0) }}% OFF
+          </div>
+        {% else %}
+          <div class="price-main text-success">₹{{ mrp }}</div>
+        {% endif %}
+
+      </div>
+
+      <!-- DESCRIPTION -->
+      <ul class="feature-list text-secondary mb-4">
+        {% for line in p[6].splitlines() %}
+          {% if line.strip() %}
+            <li> {{ line }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+
+      <!-- EXTRA TRUST INFO -->
+      <div class="mb-4 text-muted">
+        🚚 Free Shipping <br>
+        🔒 Secure Payment <br>
+        🔁 Easy Returns
+      </div>
+
+      <!-- BUY BUTTON -->
+      <div class="d-flex gap-3 align-items-center mt-4">
+
+{% if session.get("role") == "buyer" %}
+
+<form method="POST" action="/add-to-cart/{{ p[0] }}" class="d-flex gap-2">
+
+  <input type="number"
+         name="quantity"
+         value="1"
+         min="1"
+         class="form-control"
+         style="width:90px;">
+
+  <button type="submit" class="btn btn-warning">
+      Add to Cart
+  </button>
+
+</form>
+
+<form method="POST" action="/add-to-cart/{{ p.id }}" class="d-inline">
+
+  <input type="hidden" name="qty" value="1">
+
+  <button type="submit"
+          name="buy_now"
+          value="1"
+          class="btn btn-success">
+      Buy Now
+  </button>
+
+</form>
+
+{% elif session.get("role") == "seller" %}
+
+<div class="alert alert-info mt-3">
+    You are the seller of this product
+</div>
+
+{% else %}
+
+<a href="/login" class="btn btn-primary">
+    Login to Purchase
+</a>
+
+{% endif %}
+</form>
+
+</div>
+
+    </div>
+
+  </div>
+
+  <!-- REVIEWS SECTION -->
+  <hr class="my-5">
+
+<h3 class="fw-bold mb-4">Customer Reviews</h3>
+
+<!-- REVIEW FORM -->
+{% if session.get("user_id") %}
+<form method="POST" class="mb-4">
+
+  <div class="mb-3">
+    <label class="fw-bold">Rating:</label>
+    <select name="rating" class="form-select w-25" required>
+      <option value="">Select Rating</option>
+      <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+      <option value="4">⭐⭐⭐⭐ (4)</option>
+      <option value="3">⭐⭐⭐ (3)</option>
+      <option value="2">⭐⭐ (2)</option>
+      <option value="1">⭐ (1)</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <textarea name="comment"
+              class="form-control"
+              rows="3"
+              placeholder="Write your review..."
+              required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-primary">
+    Submit Review
+  </button>
+
+</form>
+{% else %}
+<p>Please <a href="/login">login</a> to write a review.</p>
+{% endif %}
+
+<!-- DISPLAY REVIEWS -->
+{% for r in reviews %}
+<div class="border rounded p-3 mb-3 shadow-sm">
+
+  <div class="d-flex justify-content-between">
+    <strong>
+  {{ r["name"] }}
+  {% if r["role"] == "seller" %}
+    <span class="badge bg-dark ms-2">Seller</span>
+  {% endif %}
+</strong>
+
+    <div class="text-warning">
+      {% for i in range(r[3]) %}⭐{% endfor %}
+    </div>
+  </div>
+
+  <p class="mb-1 mt-2 text-muted">
+    {{ r[4] }}
+  </p>
+
+</div>
+{% else %}
+<p class="text-muted">No reviews yet.</p>
+{% endfor %}
+
+{% endblock %}

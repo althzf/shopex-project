@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ShopEX</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="container mt-3">
+      {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show text-center shadow-sm" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<nav class="navbar mb-4 shadow"
+     style="background: linear-gradient(120deg, #1e1f29, #252a39); border-bottom: 3px solid #4f7cff;">
+  <div class="container d-flex justify-content-between align-items-center">
+
+    <a class="navbar-brand fw-bold"
+       href="/"
+       style="font-size: 26px; letter-spacing: 1px; color: #ffffff;">
+       ShopEX
+    </a>
+
+    <div>
+
+  <a class="btn btn-sm btn-outline-light me-2"
+     style="border-radius: 20px; padding: 6px 16px;"
+     href="/">
+     Home
+  </a>
+
+ {% if session.get("user_id") %}
+
+    {% if session.get("role") == "seller" %}
+        <a href="/seller-dashboard" class="btn btn-outline-light me-2">
+            Dashboard
+        </a>
+    {% else %}
+        <a href="/cart" class="btn btn-outline-light me-2">
+            🛒 Cart
+        </a>
+    {% endif %}
+
+    <a href="/logout" class="btn btn-light">Logout</a>
+
+{% else %}
+    <a href="/login" class="btn btn-outline-light me-2">Login</a>
+    <a href="/register" class="btn btn-light">Register</a>
+{% endif %}
+
+</div>
+
+
+  </div>
+</nav>
+
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

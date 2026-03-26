@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    padding: 80px 0;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.product-card {
+    border: none;
+    border-radius: 18px;
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card-img-top {
+    height: 240px;
+    object-fit: cover;
+}
+
+.price {
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #888;
+    font-size: 0.9rem;
+}
+</style>
+
+<div class="container my-5">
+
+    <!-- HERO -->
+    {% if session.get("role") != "seller" %}
+    <div class="hero-section mb-5">
+        <h1 class="fw-bold">Discover Amazing Products</h1>
+        <p class="mt-3">Shop the best deals from trusted sellers.</p>
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+
+        {% for p in products %}
+        <div class="col-md-4">
+
+            <a href="/product/{{ p[0] }}" style="text-decoration:none; color:inherit;">
+                <div class="card product-card shadow-sm">
+
+                    <img src="{{ url_for('static', filename='uploads/' ~ p[3]) }}"
+                         class="card-img-top">
+
+                    <div class="card-body">
+
+                        <h5 class="fw-bold">{{ p[2] }}</h5>
+
+                        {% set mrp = p[4]|float %}
+                        {% set offer = p[5]|float if p[5] else None %}
+
+                        {% if offer and offer < mrp %}
+                            <div class="price text-success">
+                                ₹{{ offer }}
+                                <span class="old-price ms-2">₹{{ mrp }}</span>
+                            </div>
+                        {% else %}
+                            <div class="price text-success">
+                                ₹{{ mrp }}
+                            </div>
+                        {% endif %}
+
+                        {% if p["review_count"] > 0 %}
+    <div class="text-warning mt-2">
+
+        {% set full = p["avg_rating"]|int %}
+        {% for i in range(full) %}
+            ⭐
+        {% endfor %}
+
+        <span class="text-dark ms-2">
+            {{ p["avg_rating"] }} ({{ p["review_count"] }} reviews)
+        </span>
+
+    </div>
+{% else %}
+    <div class="text-muted mt-2">
+        No ratings yet
+    </div>
+{% endif %}
+
+                    </div>
+
+                </div>
+            </a>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="p-5 rounded shadow bg-white">
+
+  <div class="row align-items-center">
+    
+    <div class="col-md-7">
+
+      <h1 class="fw-bold">
+        Build Your Own Product Page with 
+        <span class="text-primary">ShopEX</span>
+      </h1>
+
+      <p class="text-muted mt-3" style="font-size: 18px;">
+        Upload a product, set a price, write a description — 
+        and your page is ready instantly. No coding needed😋.
+      </p>
+
+      <div class="mt-4">
+        <a href="/register" class="btn btn-primary btn-lg me-2">
+           Create your product page now
+        </a>
+
+        <a href="/login" class="btn btn-outline-secondary btn-lg">
+          Already have an account?
+        </a>
+      </div>
+
+      <ul class="mt-4 text-muted">
+        <li> Simple & fast — takes less than 1 minute</li>
+        <li> Upload real product images</li>
+        <li> Share your product page instantly</li>
+      </ul>
+
+    </div>
+
+
+    <div class="col-md-5 text-center">
+
+      <div class="card shadow mt-4">
+        <img src="https://plus.unsplash.com/premium_photo-1679913792906-13ccc5c84d44?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cHJvZHVjdHxlbnwwfHwwfHx8MA%3D%3D" class="card-img-top">
+
+        <div class="card-body">
+          <h5 class="fw-bold">Premium Splash Headphones</h5>
+          <p>₹1,999</p>
+          <button class="btn btn-sm btn-success" disabled>Sample Preview</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

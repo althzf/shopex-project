@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="container my-5">
+
+<h2 class="fw-bold mb-4">🛒 Your Cart</h2>
+
+{% if items %}
+
+<table class="table table-bordered align-middle">
+  <thead>
+    <tr>
+      <th>Product</th>
+      <th>Price</th>
+      <th>Qty</th>
+      <th>Subtotal</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+
+  {% for item in items %}
+  <tr>
+    <td>{{ item.product["title"] }}</td>
+    <td>₹{{ item.product["offer_price"] if item.product["offer_price"] else item.product["price"] }}</td>
+    <td>{{ item.qty }}</td>
+    <td>₹{{ item.subtotal }}</td>
+
+<td>
+  <form method="POST" action="/remove-from-cart/{{ item.product['id'] }}">
+    <button class="btn btn-sm btn-danger">
+      Remove
+    </button>
+  </form>
+</td>
+  </tr>
+  {% endfor %}
+
+  </tbody>
+</table>
+
+<div class="text-end">
+  <h4>Total: ₹{{ total }}</h4>
+  <button class="btn btn-success mt-2">Proceed to Checkout</button>
+</div>
+
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+
+</div>
+
+{% endblock %}
